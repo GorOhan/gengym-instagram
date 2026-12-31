@@ -8,7 +8,9 @@ class H(http.server.BaseHTTPRequestHandler):
     def do_HEAD(self): self.send_response(200); self.end_headers()
     def do_GET(self):
         acc = self.headers["Authorization"].split()[-1]; p = self.path.split("?")[0]
-        if p == "/me": return self.out({"user_id": "id_" + acc, "username": BAD.get(acc, acc)})
+        if p == "/me/assigned_instagram_accounts":
+            names = ["gengymarm", "gengymge", "gengymapp", "gengymarabic"] if acc == "shared" else [BAD.get(acc, acc)]
+            return self.out({"data": [{"id": "id_" + n, "username": n} for n in names]})
         if p.endswith("/media"): return self.out({"data": [{"caption": c} for c in BAD.get("live", [])]})
         self.out({"status_code": "FINISHED"})
     def do_POST(self):
@@ -39,5 +41,11 @@ class T(unittest.TestCase):
     def test_failure_isolated(self): BAD["fail"] = "gengymarm/1-mon-post"; self.assertEqual(self.run_at(4), 1); self.assertEqual(len(self.published()), 7)
     def test_no_duplicate(self):
         BAD["live"] = [i["caption"] for i in self.p.items() if i.get("caption")]; self.run_at(4); self.assertEqual(len(self.published()), 4)
+    def test_one_shared_key(self):
+        for a in ("GENGYMARM", "GENGYMGE", "GENGYMAPP", "GENGYMARABIC"): os.environ.pop("IG_TOKEN_" + a)
+        os.environ["IG_TOKEN"] = "shared"
+        try: self.run_at(4)
+        finally: del os.environ["IG_TOKEN"]
+        self.assertEqual(sorted(c[0].split("/")[1] for c in self.published()), sorted(["id_gengymarm", "id_gengymge", "id_gengymapp", "id_gengymarabic"] * 2))
     def test_check_posts_nothing(self): self.assertEqual(self.p.main("check"), 0); self.assertEqual(CALLS, [])
 if __name__ == "__main__": unittest.main()

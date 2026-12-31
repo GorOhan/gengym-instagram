@@ -8,7 +8,7 @@ import datetime as dt, json, os, pathlib, sys, time
 import urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(os.environ.get("POSTER_ROOT", pathlib.Path(__file__).parent))
-API = os.environ.get("IG_API", "https://graph.instagram.com/v23.0")
+API = os.environ.get("IG_API", "https://graph.facebook.com/v27.0")
 BASE = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")
 POLL = float(os.environ.get("POLL_SECONDS", "10"))
 MAX_LATE = dt.timedelta(hours=12)   # never post something older than this
@@ -39,19 +39,21 @@ def call(method, path, token, **params):
 
 
 def token_for(account):
-    return os.environ.get(f"IG_TOKEN_{account.upper()}", "").strip()
+    """Each account's own key, or IG_TOKEN when one key covers several accounts."""
+    return (os.environ.get(f"IG_TOKEN_{account.upper()}") or os.environ.get("IG_TOKEN") or "").strip()
 
 
 def who(account, cache):
-    """User id for the account. Refuses a key that belongs to another account."""
+    """Instagram id for the account. Stops if the key does not cover that account."""
     if account not in cache:
         token = token_for(account)
         if not token:
             raise IGError(f"secret IG_TOKEN_{account.upper()} is missing")
-        me = call("GET", "me", token, fields="user_id,username")
-        if me.get("username", "").lower() != account.lower():
-            raise IGError(f"the key for {account} belongs to {me.get('username')}")
-        cache[account] = (me["user_id"], token)
+        found = call("GET", "me/assigned_instagram_accounts", token, fields="id,username", limit=50).get("data", [])
+        ids = {a.get("username", "").lower(): a["id"] for a in found}
+        if account.lower() not in ids:
+            raise IGError(f"the key for {account} opens {', '.join(sorted(ids)) or 'no account'} instead")
+        cache[account] = (ids[account.lower()], token)
     return cache[account]
 
 

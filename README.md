@@ -16,19 +16,21 @@ Posts to gengymarm, gengymge, gengymapp and gengymarabic every Monday, Wednesday
    ```
 3. Settings > Pages > Deploy from a branch > `main` / root > Save.
 
-### 2. Get the four Instagram keys
-1. Open developers.facebook.com, choose My Apps > Create app, and add the Instagram product (API setup with Instagram login).
-2. Under App roles, add each of the four accounts as an **Instagram tester**. Accept each invite on Instagram: Settings > Website permissions > Apps and websites > Tester invites.
-3. In "Generate access tokens", add each account and allow content publishing. Copy its key straight into GitHub: Settings > Secrets and variables > Actions > **Secrets**:
+### 2. Get the Instagram keys
+The Meta app is called GenGym and uses "API setup with Unified login".
+1. In the app: Use cases > Instagram API > API setup with Unified login > **2. Generate access tokens** > Add account. Sign in to each Instagram account.
+2. Click Generate token for each account. The key is shown only once.
+3. Copy it straight into GitHub: Settings > Secrets and variables > Actions > New repository secret:
    - `IG_TOKEN_GENGYMARM`
    - `IG_TOKEN_GENGYMGE`
    - `IG_TOKEN_GENGYMAPP`
    - `IG_TOKEN_GENGYMARABIC`
 
-### 3. Let the keys renew themselves
-Keys last 60 days. In GitHub, go to your profile Settings > Developer settings > Fine-grained tokens. Create one for this repository only, with **Secrets: Read and write**. Save it as the secret `SECRETS_PAT`. GitHub emails you before it expires.
+   If one key covers all four accounts, save it once as `IG_TOKEN` instead.
 
-### 4. Test without posting
+These keys are set to never expire. They stop working if you remove the GenGym app from your business or move an account to another business.
+
+### 3. Test without posting
 Actions > Publish to Instagram > Run workflow > mode **check**. It should end with "Everything is ready."
 
 ## Every week

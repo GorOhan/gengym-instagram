@@ -24,6 +24,7 @@ jobs:
         env:
           MODE: ${{ inputs.mode || 'publish' }}
           PUBLIC_BASE_URL: https://gorohan.github.io/gengym-instagram
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_TOKEN_GENGYMARM: ${{ secrets.IG_TOKEN_GENGYMARM }}
           IG_TOKEN_GENGYMGE: ${{ secrets.IG_TOKEN_GENGYMGE }}
           IG_TOKEN_GENGYMAPP: ${{ secrets.IG_TOKEN_GENGYMAPP }}
