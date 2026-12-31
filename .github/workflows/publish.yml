@@ -1,0 +1,39 @@
+name: Publish to Instagram
+on:
+  schedule:
+    - cron: "5,35 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [check, publish]
+        default: check
+permissions:
+  contents: write
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Run
+        run: python3 publish.py "$MODE"
+        env:
+          MODE: ${{ inputs.mode || 'publish' }}
+          PUBLIC_BASE_URL: https://gorohan.github.io/gengym-instagram
+          IG_TOKEN_GENGYMARM: ${{ secrets.IG_TOKEN_GENGYMARM }}
+          IG_TOKEN_GENGYMGE: ${{ secrets.IG_TOKEN_GENGYMGE }}
+          IG_TOKEN_GENGYMAPP: ${{ secrets.IG_TOKEN_GENGYMAPP }}
+          IG_TOKEN_GENGYMARABIC: ${{ secrets.IG_TOKEN_GENGYMARABIC }}
+      - name: Remember what was posted
+        if: always()
+        run: |
+          git config user.name gengym-poster
+          git config user.email actions@users.noreply.github.com
+          git add state
+          git diff --cached --quiet && exit 0
+          git commit -m "Posted to Instagram"
+          git pull --rebase origin main && git push origin HEAD:main
