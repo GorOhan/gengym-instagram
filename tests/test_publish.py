@@ -48,6 +48,7 @@ class T(unittest.TestCase):
         finally: del os.environ["IG_TOKEN"]
         self.assertEqual(sorted(c[0].split("/")[1] for c in self.published()), sorted(["id_gengymarm", "id_gengymge", "id_gengymapp", "id_gengymarabic"] * 2))
     def test_carousel(self):
+        shutil.copytree(SRC / "weeks/2027-01-01", self.d / "weeks/2027-01-01")
         f = self.d / "weeks/2027-01-01/plan.json"; j = json.loads(f.read_text()); j["approved"] = True; f.write_text(json.dumps(j))
         self.assertEqual(self.run_at(1), 0); self.assertEqual(len(self.published()), 4)
         self.assertEqual(sum(q.get("is_carousel_item") == "true" for _, q in CALLS), 12)
