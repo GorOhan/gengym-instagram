@@ -21,7 +21,7 @@ class H(http.server.BaseHTTPRequestHandler):
 class T(unittest.TestCase):
     def setUp(self):
         CALLS.clear(); BAD.clear()
-        self.d = pathlib.Path(tempfile.mkdtemp()); shutil.copytree(SRC / "weeks", self.d / "weeks")
+        self.d = pathlib.Path(tempfile.mkdtemp()); shutil.copytree(SRC / "tests/sample", self.d / "weeks/2027-01-04")
         self.s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=self.s.serve_forever, daemon=True).start()
         u = f"http://127.0.0.1:{self.s.server_port}"
         os.environ.update(POSTER_ROOT=str(self.d), IG_API=u, PUBLIC_BASE_URL=u, POLL_SECONDS="0")

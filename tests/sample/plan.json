@@ -1,0 +1,161 @@
+{
+ "approved": false,
+ "items": [
+  {
+   "account": "gengymapp",
+   "type": "post",
+   "at": "2027-01-04T19:00:00+04:00",
+   "file": "gengymapp/1-mon-post-plan.jpg",
+   "caption": "New year, new plan. Tell GenGym your goal and level, and get a full week of workouts in seconds. Prefer your own routine? Build it by hand. Free to download on the App Store and Google Play.\nWhat's your goal for 2027?\n#gengym #workoutplan #gymapp #newyearfitness #fitness2027"
+  },
+  {
+   "account": "gengymapp",
+   "type": "story",
+   "at": "2027-01-04T19:00:00+04:00",
+   "file": "gengymapp/1-mon-story-plan.jpg"
+  },
+  {
+   "account": "gengymapp",
+   "type": "reel",
+   "at": "2027-01-06T19:00:00+04:00",
+   "file": "gengymapp/2-wed-reel.mp4",
+   "caption": "Less planning between sets, more training. Set your week once and just open today's workout.\n#gengym #gymreels #workoutplan #gymmotivation"
+  },
+  {
+   "account": "gengymapp",
+   "type": "story",
+   "at": "2027-01-06T19:00:00+04:00",
+   "file": "gengymapp/2-wed-story-food.jpg"
+  },
+  {
+   "account": "gengymapp",
+   "type": "post",
+   "at": "2027-01-08T19:00:00+04:00",
+   "file": "gengymapp/3-fri-post-muscle.jpg",
+   "caption": "Not sure what to train? Tap a muscle and see the exercises for it, each with a video guide.\nWhich muscle do you train most?\n#gengym #exerciselibrary #gymtips #strengthtraining"
+  },
+  {
+   "account": "gengymapp",
+   "type": "story",
+   "at": "2027-01-08T19:00:00+04:00",
+   "file": "gengymapp/3-fri-story-muscle.jpg"
+  },
+  {
+   "account": "gengymarm",
+   "type": "post",
+   "at": "2027-01-04T19:00:00+04:00",
+   "file": "gengymarm/1-mon-post-plan.jpg",
+   "caption": "Նոր տարի, նոր պլան։ Նշիր նպատակդ և մակարդակդ, և GenGym-ը վայրկյանների ընթացքում կկազմի շաբաթվա մարզումներդ։ Կարող ես նաև ինքդ կազմել պլանը։ Ներբեռնումն անվճար է App Store-ում և Google Play-ում։\nՈ՞րն է քո նպատակը 2027-ին։\n#gengym #մարզում #ֆիթնես #մարզասրահ #երևան #հայաստան"
+  },
+  {
+   "account": "gengymarm",
+   "type": "story",
+   "at": "2027-01-04T19:00:00+04:00",
+   "file": "gengymarm/1-mon-story-plan.jpg"
+  },
+  {
+   "account": "gengymarm",
+   "type": "reel",
+   "at": "2027-01-06T19:00:00+04:00",
+   "file": "gengymarm/2-wed-reel.mp4",
+   "caption": "Քիչ պլանավորում, շատ մարզում։ Շաբաթդ կազմիր մեկ անգամ և պարզապես բացիր օրվա մարզումը։\n#gengym #մարզում #ֆիթնես #երևան"
+  },
+  {
+   "account": "gengymarm",
+   "type": "story",
+   "at": "2027-01-06T19:00:00+04:00",
+   "file": "gengymarm/2-wed-story-food.jpg"
+  },
+  {
+   "account": "gengymarm",
+   "type": "post",
+   "at": "2027-01-08T19:00:00+04:00",
+   "file": "gengymarm/3-fri-post-muscle.jpg",
+   "caption": "Չգիտե՞ս ինչ մարզել։ Ընտրիր մկանը և տես դրա վարժությունները՝ վիդեո ուղեցույցներով։\nՈ՞ր մկանն ես ամենաշատը մարզում։\n#gengym #վարժություններ #ֆիթնես #մարզասրահ"
+  },
+  {
+   "account": "gengymarm",
+   "type": "story",
+   "at": "2027-01-08T19:00:00+04:00",
+   "file": "gengymarm/3-fri-story-muscle.jpg"
+  },
+  {
+   "account": "gengymge",
+   "type": "post",
+   "at": "2027-01-04T19:00:00+04:00",
+   "file": "gengymge/1-mon-post-plan.jpg",
+   "caption": "ახალი წელი, ახალი გეგმა. მიუთითე მიზანი და დონე და GenGym წამებში შეგიდგენს კვირის ვარჯიშებს. გეგმის შედგენა თავადაც შეგიძლია. ჩამოტვირთვა უფასოა App Store-სა და Google Play-ზე.\nრა არის შენი მიზანი 2027 წელს?\n#gengym #ვარჯიში #ფიტნესი #თბილისი #საქართველო"
+  },
+  {
+   "account": "gengymge",
+   "type": "story",
+   "at": "2027-01-04T19:00:00+04:00",
+   "file": "gengymge/1-mon-story-plan.jpg"
+  },
+  {
+   "account": "gengymge",
+   "type": "reel",
+   "at": "2027-01-06T19:00:00+04:00",
+   "file": "gengymge/2-wed-reel.mp4",
+   "caption": "ნაკლები დაგეგმვა, მეტი ვარჯიში. კვირა ერთხელ დაგეგმე და უბრალოდ გახსენი დღის ვარჯიში.\n#gengym #ვარჯიში #ფიტნესი #თბილისი"
+  },
+  {
+   "account": "gengymge",
+   "type": "story",
+   "at": "2027-01-06T19:00:00+04:00",
+   "file": "gengymge/2-wed-story-food.jpg"
+  },
+  {
+   "account": "gengymge",
+   "type": "post",
+   "at": "2027-01-08T19:00:00+04:00",
+   "file": "gengymge/3-fri-post-muscle.jpg",
+   "caption": "არ იცი, რა ავარჯიშო? აირჩიე კუნთი და ნახე სავარჯიშოები ვიდეო ინსტრუქციებით.\nრომელ კუნთს ავარჯიშებ ყველაზე ხშირად?\n#gengym #სავარჯიშოები #ფიტნესი #ვარჯიში"
+  },
+  {
+   "account": "gengymge",
+   "type": "story",
+   "at": "2027-01-08T19:00:00+04:00",
+   "file": "gengymge/3-fri-story-muscle.jpg"
+  },
+  {
+   "account": "gengymarabic",
+   "type": "post",
+   "at": "2027-01-04T19:00:00+04:00",
+   "file": "gengymarabic/1-mon-post-plan.jpg",
+   "caption": "سنة جديدة، خطة جديدة. بعد تحديد الهدف والمستوى، يجهّز GenGym تمارين الأسبوع خلال ثوانٍ. ويمكن أيضاً إعداد الخطة يدوياً. التحميل مجاني على App Store وGoogle Play.\nما هدفك في 2027؟\n#gengym #تمارين #لياقة #جيم #رياضة"
+  },
+  {
+   "account": "gengymarabic",
+   "type": "story",
+   "at": "2027-01-04T19:00:00+04:00",
+   "file": "gengymarabic/1-mon-story-plan.jpg"
+  },
+  {
+   "account": "gengymarabic",
+   "type": "reel",
+   "at": "2027-01-06T19:00:00+04:00",
+   "file": "gengymarabic/2-wed-reel.mp4",
+   "caption": "تخطيط أقل وتمرين أكثر. خطة الأسبوع مرة واحدة، ثم تمرين اليوم جاهز.\n#gengym #تمارين #لياقة #جيم"
+  },
+  {
+   "account": "gengymarabic",
+   "type": "story",
+   "at": "2027-01-06T19:00:00+04:00",
+   "file": "gengymarabic/2-wed-story-food.jpg"
+  },
+  {
+   "account": "gengymarabic",
+   "type": "post",
+   "at": "2027-01-08T19:00:00+04:00",
+   "file": "gengymarabic/3-fri-post-muscle.jpg",
+   "caption": "أي عضلة اليوم؟ لكل عضلة حركاتها مع شرح بالفيديو داخل GenGym.\nما العضلة الأهم في تمرينك؟\n#gengym #تمارين #كمال_اجسام #لياقة"
+  },
+  {
+   "account": "gengymarabic",
+   "type": "story",
+   "at": "2027-01-08T19:00:00+04:00",
+   "file": "gengymarabic/3-fri-story-muscle.jpg"
+  }
+ ]
+}
