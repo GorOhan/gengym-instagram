@@ -95,6 +95,8 @@ def post(it, uid, token):
         params["caption"] = caption
         if kind == "reel":
             params["media_type"] = "REELS"
+            if it.get("cover_ms"):
+                params["thumb_offset"] = it["cover_ms"]
     box = call("POST", f"{uid}/media", token, **params)["id"]
     for _ in range(60):
         status = call("GET", box, token, fields="status_code").get("status_code")

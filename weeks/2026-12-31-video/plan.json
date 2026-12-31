@@ -1,0 +1,37 @@
+{
+ "approved": false,
+ "items": [
+  {
+   "account": "gengymarm",
+   "type": "reel",
+   "at": "2026-12-31T17:30:00+04:00",
+   "file": "gengymarm/new-year-reel.mp4",
+   "cover_ms": 9000,
+   "caption": "Ծանր սկիզբ, ուժեղ տարի։\nԲարի՛ գալուստ, 2027։\n#gengym #2027 #մարզում #ֆիթնես #հայաստան"
+  },
+  {
+   "account": "gengymapp",
+   "type": "reel",
+   "at": "2026-12-31T17:30:00+04:00",
+   "file": "gengymapp/new-year-reel.mp4",
+   "cover_ms": 9000,
+   "caption": "Heavy start. Strong year.\nWelcome, 2027.\n#gengym #2027 #newyear #fitness #gymmotivation"
+  },
+  {
+   "account": "gengymge",
+   "type": "reel",
+   "at": "2026-12-31T17:30:00+04:00",
+   "file": "gengymge/new-year-reel.mp4",
+   "cover_ms": 9000,
+   "caption": "ძლიერი წელი იწყება.\nმოგესალმებით, 2027!\n#gengym #2027 #ახალიწელი #ვარჯიში #ფიტნესი"
+  },
+  {
+   "account": "gengymarabic",
+   "type": "reel",
+   "at": "2026-12-31T17:30:00+04:00",
+   "file": "gengymarabic/new-year-reel.mp4",
+   "cover_ms": 9000,
+   "caption": "بداية قوية لسنة قوية.\nأهلاً 2027.\n#gengym #2027 #سنة_جديدة #تمارين #لياقة"
+  }
+ ]
+}
