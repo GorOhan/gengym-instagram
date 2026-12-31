@@ -63,7 +63,8 @@ def items():
         data = json.loads(plan.read_text(encoding="utf-8"))
         for it in data["items"]:
             rel = f"weeks/{plan.parent.name}/{it['file']}"
-            yield {**it, "id": rel, "approved": data.get("approved") is True,
+            media = [f"weeks/{plan.parent.name}/{f}" for f in it.get("files", [it["file"]])]
+            yield {**it, "id": rel, "media": media, "approved": data.get("approved") is True,
                    "when": dt.datetime.fromisoformat(it["at"])}
 
 
@@ -84,29 +85,41 @@ def already_live(uid, token, caption):
     return any((m.get("caption") or "").strip() == caption.strip() for m in recent.get("data", []))
 
 
-def post(it, uid, token):
-    kind, caption = it["type"], it.get("caption", "")
-    if caption and already_live(uid, token, caption):
-        return "already-live"
-    link = f"{BASE}/{urllib.parse.quote(it['id'])}"
-    params = {"video_url" if it["file"].endswith(".mp4") else "image_url": link}
-    if kind == "story":
-        params["media_type"] = "STORIES"
-    else:
-        params["caption"] = caption
-        if kind == "reel":
-            params["media_type"] = "REELS"
-            if it.get("cover_ms"):
-                params["thumb_offset"] = it["cover_ms"]
-    box = call("POST", f"{uid}/media", token, **params)["id"]
+def ready(box, token):
     for _ in range(60):
         status = call("GET", box, token, fields="status_code").get("status_code")
         if status == "FINISHED":
-            return call("POST", f"{uid}/media_publish", token, creation_id=box)["id"]
+            return box
         if status in ("ERROR", "EXPIRED"):
             raise IGError(f"Instagram could not process the file ({status})")
         time.sleep(POLL)
     raise IGError("Instagram took too long to process the file")
+
+
+def link(rel):
+    return f"{BASE}/{urllib.parse.quote(rel)}"
+
+
+def post(it, uid, token):
+    kind, caption = it["type"], it.get("caption", "")
+    if caption and already_live(uid, token, caption):
+        return "already-live"
+    if kind == "carousel":
+        kids = [ready(call("POST", f"{uid}/media", token, image_url=link(f), is_carousel_item="true")["id"], token)
+                for f in it["media"]]
+        params = {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": caption}
+    else:
+        params = {"video_url" if it["file"].endswith(".mp4") else "image_url": link(it["id"])}
+        if kind == "story":
+            params["media_type"] = "STORIES"
+        else:
+            params["caption"] = caption
+            if kind == "reel":
+                params["media_type"] = "REELS"
+                if it.get("cover_ms"):
+                    params["thumb_offset"] = it["cover_ms"]
+    box = ready(call("POST", f"{uid}/media", token, **params)["id"], token)
+    return call("POST", f"{uid}/media_publish", token, creation_id=box)["id"]
 
 
 def main(mode, now=None):
@@ -134,7 +147,8 @@ def main(mode, now=None):
                 failed += 1; print(f"ERROR {acc}: {e}")
         for it in items():
             try:
-                media_ok(it["id"])
+                for f in it["media"]:
+                    media_ok(f)
             except IGError as e:
                 failed += 1; print(f"ERROR {e}")
         print("Nothing was posted." + ("" if failed else " Everything is ready."))
@@ -146,7 +160,8 @@ def main(mode, now=None):
             continue
         try:
             uid, token = who(it["account"], cache)
-            media_ok(it["id"])
+            for f in it["media"]:
+                media_ok(f)
             state[it["id"]] = {"instagram_id": post(it, uid, token), "at": now.isoformat(timespec="seconds")}
             STATE.parent.mkdir(exist_ok=True)
             STATE.write_text(json.dumps(state, indent=1))

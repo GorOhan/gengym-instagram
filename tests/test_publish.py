@@ -47,5 +47,10 @@ class T(unittest.TestCase):
         try: self.run_at(4)
         finally: del os.environ["IG_TOKEN"]
         self.assertEqual(sorted(c[0].split("/")[1] for c in self.published()), sorted(["id_gengymarm", "id_gengymge", "id_gengymapp", "id_gengymarabic"] * 2))
+    def test_carousel(self):
+        f = self.d / "weeks/2027-01-01/plan.json"; j = json.loads(f.read_text()); j["approved"] = True; f.write_text(json.dumps(j))
+        self.assertEqual(self.run_at(1), 0); self.assertEqual(len(self.published()), 4)
+        self.assertEqual(sum(q.get("is_carousel_item") == "true" for _, q in CALLS), 16)
+        self.assertEqual([len(q["children"].split(",")) for _, q in CALLS if q.get("media_type") == "CAROUSEL"], [4] * 4)
     def test_check_posts_nothing(self): self.assertEqual(self.p.main("check"), 0); self.assertEqual(CALLS, [])
 if __name__ == "__main__": unittest.main()
