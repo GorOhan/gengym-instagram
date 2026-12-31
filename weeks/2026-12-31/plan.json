@@ -1,0 +1,57 @@
+{
+ "approved": false,
+ "items": [
+  {
+   "account": "gengymapp",
+   "type": "post",
+   "at": "2026-12-31T13:00:00+04:00",
+   "file": "gengymapp/new-year-post.jpg",
+   "caption": "Happy New Year from GenGym! Rest today, celebrate, and come back stronger in 2027.\nWhat’s your first workout of the year?\n#gengym #happynewyear #2027 #fitness #gym"
+  },
+  {
+   "account": "gengymapp",
+   "type": "story",
+   "at": "2026-12-31T13:00:00+04:00",
+   "file": "gengymapp/new-year-story.jpg"
+  },
+  {
+   "account": "gengymarm",
+   "type": "post",
+   "at": "2026-12-31T13:00:00+04:00",
+   "file": "gengymarm/new-year-post.jpg",
+   "caption": "Շնորհավոր Նոր տարի։ GenGym-ը ձեզ առողջություն և ուժ է մաղթում 2027 թվականին։\nՈ՞րն է լինելու տարվա առաջին մարզումդ։\n#gengym #շնորհավորնորտարի #2027 #մարզում #ֆիթնես #հայաստան"
+  },
+  {
+   "account": "gengymarm",
+   "type": "story",
+   "at": "2026-12-31T13:00:00+04:00",
+   "file": "gengymarm/new-year-story.jpg"
+  },
+  {
+   "account": "gengymge",
+   "type": "post",
+   "at": "2026-12-31T13:00:00+04:00",
+   "file": "gengymge/new-year-post.jpg",
+   "caption": "გილოცავთ ახალ წელს! GenGym გისურვებთ ჯანმრთელობასა და ძალას 2027 წელს.\nრომელი იქნება წლის პირველი ვარჯიში?\n#gengym #ახალიწელი #2027 #ვარჯიში #ფიტნესი #საქართველო"
+  },
+  {
+   "account": "gengymge",
+   "type": "story",
+   "at": "2026-12-31T13:00:00+04:00",
+   "file": "gengymge/new-year-story.jpg"
+  },
+  {
+   "account": "gengymarabic",
+   "type": "post",
+   "at": "2026-12-31T13:00:00+04:00",
+   "file": "gengymarabic/new-year-post.jpg",
+   "caption": "سنة جديدة سعيدة من GenGym! نتمنى لكم الصحة والقوة في 2027.\nما أول تمرين في السنة الجديدة؟\n#gengym #سنة_جديدة #2027 #تمارين #لياقة"
+  },
+  {
+   "account": "gengymarabic",
+   "type": "story",
+   "at": "2026-12-31T13:00:00+04:00",
+   "file": "gengymarabic/new-year-story.jpg"
+  }
+ ]
+}
