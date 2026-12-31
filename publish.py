@@ -2,6 +2,7 @@
 """Publishes due GenGym posts through the official Instagram API. Standard library only.
 
   python publish.py check     test keys and media links, post nothing
+  python publish.py report    print public numbers for each account, post nothing
   python publish.py publish   post everything that is approved and due
 """
 import datetime as dt, json, os, pathlib, sys, time
@@ -112,6 +113,19 @@ def main(mode, now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     state = json.loads(STATE.read_text() or "{}") if STATE.exists() else {}
     cache, failed = {}, 0
+    if mode == "report":      # reads public numbers only: followers, likes, comments
+        for acc in sorted({i["account"] for i in items()}):
+            try:
+                uid, token = who(acc, cache)
+                me = call("GET", uid, token, fields="username,followers_count,follows_count,media_count,biography,website")
+                print("ACCOUNT " + json.dumps(me, ensure_ascii=False))
+                media = call("GET", f"{uid}/media", token, limit=40,
+                             fields="caption,media_type,media_product_type,like_count,comments_count,timestamp,permalink")
+                for m in media.get("data", []):
+                    print("MEDIA " + json.dumps(m, ensure_ascii=False))
+            except IGError as e:
+                failed += 1; print(f"ERROR {acc}: {e}")
+        return failed
     if mode == "check":
         for acc in sorted({i["account"] for i in items()}):
             try:
@@ -144,6 +158,6 @@ def main(mode, now=None):
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "check"
-    if mode not in ("check", "publish"):
+    if mode not in ("check", "publish", "report"):
         sys.exit(__doc__)
     sys.exit(1 if main(mode) else 0)

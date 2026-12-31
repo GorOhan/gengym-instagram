@@ -6,7 +6,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [check, publish]
+        options: [check, report, publish]
         default: check
 permissions:
   contents: write
